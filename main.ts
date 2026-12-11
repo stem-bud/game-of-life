@@ -7,7 +7,7 @@ app.whenReady().then(()=>
         {
             webPreferences:
             {
-                nodeIntegration:true,
+                nodeIntegration:false,
                 contextIsolation:true
             }
         }

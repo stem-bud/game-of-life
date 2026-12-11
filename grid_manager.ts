@@ -1,17 +1,16 @@
 class grid_manager
 {
     private static instance:grid_manager;
-    private active_cells:Map<string,{x:number,y:number}>;
+    private active_cells:Map<string,{x:number,y:number,next_state:boolean}>;
     private active:{x:number,y:number}[];
-    private next_state:boolean[];
+    private active_initialized = false;
     private potential_active:Map<string,{x:number,y:number,neighbors:number}>;
     private constructor()
     {
         this.potential_active = new Map<string,{x:number,y:number,neighbors:number}>();
-        this.next_state = [];
         grid_manager.instance = this;
+        this.active_cells = new Map<string,{x:number,y:number,next_state:boolean}>();
         this.active = [];
-        this.active_cells = new Map<string,{x:number,y:number}>();
     }
     
     static get_instance():grid_manager
@@ -25,15 +24,15 @@ class grid_manager
 
     isActive(index:{x:number,y:number}):boolean
     {
-        return this.active_cells.has(JSON.stringify(index));
+        return this.active_cells.has(this.get_key(index));
     }
 
     set_state(cell:{x:number,y:number},state:boolean)
     {
-        let key = JSON.stringify({x:cell.x,y:cell.y});
+        let key = this.get_key(cell); //JSON.stringify({x:cell.x,y:cell.y});
         if(state == true)
         {
-            this.active_cells.set(key,{x:cell.x,y:cell.y});
+            this.active_cells.set(key,{x:cell.x,y:cell.y,next_state:true});
         }else
         {
             this.active_cells.delete(key);
@@ -47,9 +46,48 @@ class grid_manager
     
     next_step()
     {
-        this.active = grid_manager.get_instance().get_active_cells();
-        this.next_state = [];
-        for(let i = 0; i < this.active.length; i++)
+        //this.active = grid_manager.get_instance().get_active_cells();
+        //this.next_state = [];
+        this.active_cells.forEach((square:{x:number,y:number,next_state:boolean},key:string)=>
+        {
+            let count:number = 0;
+            for(let j = -1; j < 2; j++)
+            {
+                for(let k = -1; k < 2; k++)
+                {
+                    if(j == 0 && k == 0)
+                    {
+                        continue;
+                    }
+                    if(grid_manager.get_instance().isActive({x:square.x+j,y:square.y+k}))
+                    {
+                        count++;
+                    }else
+                    {  
+                        let potential_active_key = JSON.stringify({x:square.x+j,y:square.y+k});
+                        if(this.potential_active.has(potential_active_key))
+                        {
+                            let value = this.potential_active.get(potential_active_key)!;
+                            this.potential_active.set(potential_active_key,{x:value.x,y:value.y,neighbors:value.neighbors+1});
+                        }else
+                        {
+                            this.potential_active.set(potential_active_key,{x:square.x+j,y:square.y+k,neighbors:1});
+                        }
+                    }
+                }
+            }
+            if(count < 2 || count > 3)
+            {
+                //this.next_state[i] = false;
+                square.next_state = false;
+            }else
+            {
+                //this.next_state[i] = true;
+                square.next_state = true;
+            }
+        })
+
+        /*for(let i = 0; i < this.active.length; i++)
         {
             let count:number = 0;
             for(let j = -1; j < 2; j++)
@@ -84,37 +122,47 @@ class grid_manager
             {
                 this.next_state[i] = true;
             }
-        }
+        }*/
+
+        /*for(let i = 0; i < this.active.length; i++)
+        {
+            grid_manager.get_instance().set_state(this.active[i]!,this.next_state[i]!);
+        }*/
+        this.active_cells.forEach((square:{x:number,y:number,next_state:boolean})=>
+        {
+            grid_manager.get_instance().set_state({x:square.x,y:square.y},square.next_state);
+        })
+
         this.potential_active.forEach((index:{x:number,y:number,neighbors:number})=>
         {
             grid_manager.get_instance().set_state({x:index.x,y:index.y},index.neighbors == 3);
         })
-
         this.potential_active.clear();
-        for(let i = 0; i < this.active.length; i++)
-        {
-            grid_manager.get_instance().set_state(this.active[i]!,this.next_state[i]!);
-        }
+        this.post_active_cells();
     }
 
-    /*draw(camera_position:{x:number,y:number},zoom:number)
+    private post_active_cells()
     {
-        let cells:number[] = [];
-        this.active_cells.forEach((cell:{x:number,y:number},key:string)=>
-        {
-            cells.push(cell.x);
-            cells.push(cell.y);
-        })
-    }*/
-
-    get_active_cells():{x:number,y:number}[]
-    {
-        let cells:{x:number,y:number}[] = [];
+        this.active = [];
         this.active_cells.forEach((cell:{x:number,y:number})=>
         {
-            cells.push({x:cell.x,y:cell.y});
+            this.active.push({x:cell.x,y:cell.y});
         })
-        return cells;
+        this.active_initialized = true;
+    }
+
+    get_active_cells():readonly{x:number,y:number}[]
+    {
+        if(!this.active_initialized)
+        {
+            this.post_active_cells();
+        }
+        return this.active;
+    }
+
+    get_key(square:{x:number,y:number})
+    {
+        return `${square.x} ${square.y}`;
     }
 }
 
