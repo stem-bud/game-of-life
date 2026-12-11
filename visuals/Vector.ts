@@ -230,4 +230,18 @@ class Vector
     }
 }
 
+export interface ReadonlyVector {
+    readonly x: number;
+    readonly y: number;
+    readonly color: string | undefined;
+    mag(): number;
+    radian(): number;
+    radian2PI(): number;
+    angle(in_Degree?: boolean): number;
+    angle360(): number;
+    equal(vec: Vector): boolean;
+    toString(): string;
+    getData(): { x: number; y: number };
+}
+
 export default Vector

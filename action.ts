@@ -1,5 +1,6 @@
 import grid_manager from "./grid_manager.ts";
 import Setup from "./visuals/Setup.ts";
+import Tools from "./visuals/Tools.ts";
 
 
 let active:{x:number,y:number}[] = [{x:1,y:0},{x:2,y:1},{x:0,y:2},{x:1,y:2},{x:2,y:2}];
@@ -16,8 +17,9 @@ setup.setup(document.body,"absolute");
 
 setup.allowfocus();
 setup.getCamera().exponentialZoomFactor(0.97)
-
+setup.getCamera().setScale(50);
 const canvas = setup.getCanvas();
+const canvasMouse = setup.getMouseOnCanvas();
 function draw()
 {
     canvas.clear();
@@ -33,8 +35,8 @@ function draw()
         square[3] = {x:cells[i]!.x,y:cells[i]!.y+1};
         canvas.polygon(canvas.calculatePolygons(square),true);
     }
-    //console.log(grid_manager.get_instance().get_active_cells());   
-    setTimeout(draw,30);
+    requestAnimationFrame(draw);
+    console.log({x:Tools.round(canvasMouse.x,0),y:Tools.round(canvasMouse.y,0)})
 }
 draw();
 setInterval(()=>{grid_manager.get_instance().next_step()},200);

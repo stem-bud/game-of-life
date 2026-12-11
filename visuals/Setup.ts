@@ -1,6 +1,7 @@
 import {Vector,Camera,Canvas} from "./Visuals.ts"
 import Tools from "./Tools.ts";
 import PixelRectWrapper from "./DomWrapper.ts";
+import { ReadonlyVector } from "./Vector.ts";
 
 
 class Setup
@@ -81,14 +82,16 @@ class Setup
         this.myCanvas.setTranslateAndScale(this.myCamera);
         this.myCanvas.getCanvas().addEventListener("wheel",this.wheelEvent,{passive:false});
 
+
         this.myCanvas.getCanvas().addEventListener("mousemove",this.mouseMoveEvent)
             
-        addEventListener("mousedown",(e:MouseEvent)=>
+        //whenever mouse leaves canvas then comes back, moueup event fails to trigger, need to fix that
+        this.myCanvas.getCanvas().addEventListener("mousedown",(e:MouseEvent)=>
         {
             this.mouseDown = true;
         })
 
-        addEventListener("mouseup",()=>
+        this.myCanvas.getCanvas().addEventListener("mouseup",()=>
         {
             this.mouseDown = false;
         })
@@ -168,9 +171,14 @@ class Setup
         return this.myCamera;
     }
 
-    getMouse()
+    getMouse():ReadonlyVector
     {
         return this.mouse;
+    }
+
+    getMouseOnCanvas():ReadonlyVector
+    {
+        return this.mouseOnCanvas;
     }
 
     getCanvas()
