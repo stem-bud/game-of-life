@@ -65,6 +65,7 @@ class Canvas
         this.myCanvas.style.backgroundColor = this.color;
         this.ctx.font = this.fontSize+' '+this.fontStyle;
     }
+
     setParent(parent:HTMLElement|PixelRectWrapper)
     {
         parent.appendChild(this.myCanvas);

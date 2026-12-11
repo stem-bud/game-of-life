@@ -1,6 +1,5 @@
 import Tools from "./Tools.ts" ;
 import Vector from "./Vector.ts" ;
-import CSSClasses from "./CSSClassList.ts";
 
 class PixelRectWrapper
 {
@@ -8,7 +7,6 @@ class PixelRectWrapper
     private size:Vector = new Vector();
     private position:Vector = new Vector();
     public readonly readSize = this.size;
-    private sizeType:string = "px";
     private positionXType:string = "px";
     private positionYType:string = "px";
     private sizeXType:string = "px";
@@ -150,10 +148,10 @@ class PixelRectWrapper
         this.elem.style.display = type;
     }
 
-    applyCSSClass<K extends keyof CSSClasses>(name:string)
+    /*applyCSSClass<K extends keyof CSSClasses>(name:string)
     {
         this.elem.className = name
-    }
+    }*/
 
     setSizeUnit<K extends keyof CSSUnits>(sizeType:K)
     {
