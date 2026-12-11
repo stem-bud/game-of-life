@@ -8,49 +8,6 @@ class Tools
         return Math.round(num*Math.pow(10,pos))/Math.pow(10,pos);
     }
 
-    static sortByKey(arr:any[],key:string):any
-    {
-        let retArr:any[] = arr;
-        let smallArray:any[] = [];
-        let everythingElse:any[] = [];
-
-        let sorted = true;
-        let standard = retArr[0][key]
-        for(let i = 0; i < retArr.length; i++)
-        {
-            if(retArr[i][key] < standard)
-            {
-                sorted = false;
-                break;
-            }
-            standard = retArr[i][key]
-        }
-        if(!sorted)
-        {   
-            let least = retArr[0][key];
-            for(let i = 0; i < retArr.length; i++)
-            {
-                if(retArr[i][key] < least)
-                {
-                    least = retArr[i][key];
-                }
-            }
-
-            for(let i = 0; i < retArr.length; i++)
-            {
-                if (retArr[i][key] == least)
-                {
-                    smallArray.push(retArr[i])
-                }else
-                {
-                    everythingElse.push(retArr[i])
-                }
-            }
-            return smallArray.concat(this.sortByKey(everythingElse,key));
-        }
-        return retArr;
-    }
-
     static modulo(div:number,divby:number)
     {
         return div-Math.floor(div/divby)*divby
@@ -112,56 +69,7 @@ class Tools
 
     static isDigitChar(character = '')
     {
-        for(let i = 0; i < Tools.numArray.length; i++)
-        {
-            if(character == Tools.numArray[i]) return true;
-        }
-        return false;
-    }
-
-    static createRecursiveStack<ReturnType>()
-    {
-        let arr:()=>ReturnType[];
-    }
-    
-    static mergeSort(arr:number[]):number[]
-    {
-        // Base case
-        if (arr.length <= 1) return arr
-        let mid = Math.floor(arr.length / 2)
-        // Recursive calls
-        let left = Tools.mergeSort(arr.slice(0, mid))
-        let right = Tools.mergeSort(arr.slice(mid))
-        return Tools.merge(left, right)
-    }
-
-    static merge(arr1:number[], arr2:number[]) 
-    {
-        let i = 0;
-        let j = 0;
-        let results:number[] = [];
-        while(i < arr1.length && j < arr2.length) {
-            if (arr2[j]! > arr1[i]!)
-            {
-                results.push(arr1[i]!);
-                i++;  
-            }else
-            {
-                results.push(arr2[j]!)
-                j++
-            }
-        }
-        while(i < arr1.length)
-        {
-            results.push(arr1[i]!);
-            i++;
-        }
-        while(j < arr2.length)
-        {
-            results.push(arr2[j]!);
-            j++;
-        }
-        return results;
+        return (character.charCodeAt(0)-'0'.charCodeAt(0) <= 9)
     }
 
     static log(base:number,num:number)
@@ -183,51 +91,5 @@ class Tools
     {
         return Math.abs(num1*num2)/Tools.GCF(num1,num2);
     }
-
-    static factors(num:number)
-    {
-        if(Math.round(num) != num)
-        {
-            return [[1,num]]
-        }
-        let factorPairs:number[][] = [];
-        let track:number = num;
-        for(let i = 1; i < num; i++)
-        {
-            if(num%i != 0)
-            {
-                continue;
-            }
-            if(i == track)
-            {
-                break;
-            }
-            track = num/i;
-            factorPairs[factorPairs.length] = [track,i];
-        }
-        return factorPairs;
-    }
-
-    static commonMultiples(num1:number,num2:number)
-    {
-        let end = num1*num2;
-        let common:number[] = [];
-        for(let i = 1; i < end; i++)
-        {
-            if((num1*i)%num2 == 0)
-            {
-                common[common.length] = num1*i;
-            }
-            
-            if(num1*i == end)
-            {
-                break;
-            }
-        }
-        return common;
-    }
 }
-
-
-
 export default Tools
