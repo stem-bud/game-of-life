@@ -11,6 +11,7 @@ for(let i = 0; i < active.length; i++)
     grid_manager.get_instance().set_state(active[i]!,true);
 }
 
+let paused = false;
 let setup = new Setup("white",{x:0,y:0});
 
 setup.setup(document.body,"absolute");
@@ -36,7 +37,27 @@ function draw()
         canvas.polygon(canvas.calculatePolygons(square),true);
     }
     requestAnimationFrame(draw);
-    //console.log({x:Tools.round(canvasMouse.x,0),y:Tools.round(canvasMouse.y,0)})
+    //console.log()
 }
 draw();
-setInterval(()=>{grid_manager.get_instance().next_step()},200);
+setInterval(()=>
+    {
+        if(!paused)
+        {
+            grid_manager.get_instance().next_step();
+        }
+    },200);
+
+addEventListener("mouseup",()=>
+{
+    grid_manager.get_instance().toggle({x:Math.floor(canvasMouse.x),y:Math.floor(canvasMouse.y)});
+})
+
+
+addEventListener("keyup",(e:KeyboardEvent)=>
+{
+    if(e.key == "Enter")
+    {
+        paused = !paused;
+    }
+})

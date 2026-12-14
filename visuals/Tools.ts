@@ -7,6 +7,7 @@ class Tools
     {
         return Math.round(num*Math.pow(10,pos))/Math.pow(10,pos);
     }
+    
 
     static modulo(div:number,divby:number)
     {

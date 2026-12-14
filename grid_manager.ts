@@ -29,7 +29,7 @@ class grid_manager
 
     set_state(cell:{x:number,y:number},state:boolean)
     {
-        let key = this.get_key(cell); //JSON.stringify({x:cell.x,y:cell.y});
+        let key = this.get_key(cell);
         if(state == true)
         {
             this.active_cells.set(key,{x:cell.x,y:cell.y,next_state:true});
@@ -42,12 +42,11 @@ class grid_manager
     toggle(cell:{x:number,y:number})
     {
         this.set_state(cell,!this.isActive(cell));
+        this.post_active_cells();
     }
     
     next_step()
     {
-        //this.active = grid_manager.get_instance().get_active_cells();
-        //this.next_state = [];
         this.active_cells.forEach((square:{x:number,y:number,next_state:boolean},key:string)=>
         {
             let count:number = 0;
@@ -86,48 +85,6 @@ class grid_manager
                 square.next_state = true;
             }
         })
-
-        /*for(let i = 0; i < this.active.length; i++)
-        {
-            let count:number = 0;
-            for(let j = -1; j < 2; j++)
-            {
-                for(let k = -1; k < 2; k++)
-                {
-                    if(j == 0 && k == 0)
-                    {
-                        continue;
-                    }
-                    if(grid_manager.get_instance().isActive({x:this.active[i]!.x+j,y:this.active[i]!.y+k}))
-                    {
-                        count++;
-                    }else
-                    {  
-                        let key = JSON.stringify({x:this.active[i]!.x+j,y:this.active[i]!.y+k});
-                        if(this.potential_active.has(key))
-                        {
-                            let value = this.potential_active.get(key)!;
-                            this.potential_active.set(key,{x:value.x,y:value.y,neighbors:value.neighbors+1});
-                        }else
-                        {
-                            this.potential_active.set(key,{x:this.active[i]!.x+j,y:this.active[i]!.y+k,neighbors:1});
-                        }
-                    }
-                }
-            }
-            if(count < 2 || count > 3)
-            {
-                this.next_state[i] = false;
-            }else
-            {
-                this.next_state[i] = true;
-            }
-        }*/
-
-        /*for(let i = 0; i < this.active.length; i++)
-        {
-            grid_manager.get_instance().set_state(this.active[i]!,this.next_state[i]!);
-        }*/
         this.active_cells.forEach((square:{x:number,y:number,next_state:boolean})=>
         {
             grid_manager.get_instance().set_state({x:square.x,y:square.y},square.next_state);
