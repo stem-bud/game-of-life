@@ -83,9 +83,12 @@ class Setup
         this.myCanvas.getCanvas().addEventListener("wheel",this.wheelEvent,{passive:false});
 
 
+        this.myCanvas.getCanvas().addEventListener("mouseleave",(e:MouseEvent)=>
+        {
+            this.mouseDown = false;
+        })
         this.myCanvas.getCanvas().addEventListener("mousemove",this.mouseMoveEvent)
             
-        //whenever mouse leaves canvas then comes back, moueup event fails to trigger, need to fix that
         this.myCanvas.getCanvas().addEventListener("mousedown",(e:MouseEvent)=>
         {
             this.mouseDown = true;

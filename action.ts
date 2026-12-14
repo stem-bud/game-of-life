@@ -36,8 +36,7 @@ function draw()
         canvas.polygon(canvas.calculatePolygons(square),true);
     }
     requestAnimationFrame(draw);
-    console.log({x:Tools.round(canvasMouse.x,0),y:Tools.round(canvasMouse.y,0)})
+    //console.log({x:Tools.round(canvasMouse.x,0),y:Tools.round(canvasMouse.y,0)})
 }
 draw();
 setInterval(()=>{grid_manager.get_instance().next_step()},200);
-//setInterval(action,30);
