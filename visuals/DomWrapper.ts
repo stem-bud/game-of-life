@@ -72,11 +72,13 @@ class PixelRectWrapper
         this.position.set(place);
         this.elem.style.left = `${place.x}${this.positionXType}`;
         this.elem.style.top = `${place.y}${this.positionYType}`;
+        return this;
     }
 
     setParent(element:HTMLElement|PixelRectWrapper)
     {
         element.appendChild(this.elem);
+        return this;
     }
 
     appendChild(node:Node)
@@ -104,8 +106,15 @@ class PixelRectWrapper
         this.size.set(size);
         this.elem.style.width = `${size.x}${this.sizeXType}`;
         this.elem.style.height = `${size.y}${this.sizeYType}`;
+        return this;
     }
 
+    setZIndex(num:number)
+    {
+        this.elem.style.zIndex = `${num}`;
+        return this;
+    }
+    
     scrollToBottom()
     {
         this.elem.scrollTop = this.elem.scrollHeight;
@@ -114,6 +123,7 @@ class PixelRectWrapper
     setBackgroundColor(name:string)
     {
         this.elem.style.backgroundColor = name;
+        return this;
     }
 
     getSize()
@@ -141,11 +151,13 @@ class PixelRectWrapper
     setCursor<K extends keyof MOUSECURSOR>(type:K)
     {
         this.elem.style.cursor = type;
+        return this;
     }
 
     setDisplay<K extends keyof Displays>(type:K)
     {
         this.elem.style.display = type;
+        return this;
     }
 
     /*applyCSSClass<K extends keyof CSSClasses>(name:string)
@@ -157,11 +169,13 @@ class PixelRectWrapper
     {
         this.setSizeXUnit(sizeType);
         this.setSizeYUnit(sizeType);
+        return this;
     }
 
     setSizeXUnit<K extends keyof CSSUnits>(sizeType:K)
     {
         this.sizeXType = sizeType;
+        return this;
     }
 
     setSizeYUnit<K extends keyof CSSUnits>(sizeType:K)
@@ -201,7 +215,7 @@ class PixelRectWrapper
 
     setOverflowY<K extends keyof {"hidden":any,"scroll":any,"auto":any}>(type:K)
     {
-        this.elem.style.overflow = type;
+        this.elem.style.overflowY = type;
     }
 }
 
