@@ -72,7 +72,6 @@ class Setup
 
     setup<K extends keyof {"absolute":any,"relative":any,"static":any,"fixed":any}>(parent:HTMLElement|PixelRectWrapper = document.body,positionType:K = 'absolute' as K)
     {   
-
         let distanceSet = false;
         let capturedDistance = 0;
         let capturedScale = 0;
@@ -82,11 +81,11 @@ class Setup
         this.myCanvas.setTranslateAndScale(this.myCamera);
         this.myCanvas.getCanvas().addEventListener("wheel",this.wheelEvent,{passive:false});
 
-
         this.myCanvas.getCanvas().addEventListener("mouseleave",(e:MouseEvent)=>
         {
             this.mouseDown = false;
         })
+
         this.myCanvas.getCanvas().addEventListener("mousemove",this.mouseMoveEvent)
             
         this.myCanvas.getCanvas().addEventListener("mousedown",(e:MouseEvent)=>

@@ -36,6 +36,10 @@ play_pause_button.setParent(header);
 play_pause_button.setSize({x:100,y:100});
 play_pause_button.setBackgroundColor("blue");
 
+let next_step = PixelRectWrapper.create("img");
+next_step.setParent(header);
+next_step.setSize({x:100,y:100});
+next_step.setBackgroundColor("red");
 function draw()
 {
     canvas.clear();
@@ -62,7 +66,7 @@ setInterval(()=>
         }
     },200);
 
-addEventListener("mouseup",()=>
+canvas.getCanvas().addEventListener("mouseup",()=>
 {
     grid_manager.get_instance().toggle({x:Math.floor(canvasMouse.x),y:Math.floor(canvasMouse.y)});
 })
@@ -74,4 +78,17 @@ addEventListener("keyup",(e:KeyboardEvent)=>
     {
         paused = !paused;
     }
+})
+
+next_step.getElem().addEventListener("mouseup",()=>
+{
+    if(paused)
+    {
+        grid_manager.get_instance().next_step();
+    }
+})
+
+play_pause_button.getElem().addEventListener("mouseup",()=>
+{
+    paused = !paused;
 })
